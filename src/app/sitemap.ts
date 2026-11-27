@@ -29,6 +29,11 @@ const SITEMAP_CATEGORIES_QUERY = groq`
   }
 `;
 
+// Data najnowszego release'u = lastModified strony "Co nowego"
+const SITEMAP_LATEST_RELEASE_QUERY = groq`
+  *[_type == "release" && defined(publishedAt)] | order(publishedAt desc)[0].publishedAt
+`;
+
 type SitemapPost = {
   slug: string;
   language: string | null;
@@ -67,11 +72,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
-  const [posts, authors, categories] = await Promise.all([
+  const [posts, authors, categories, latestReleaseAt] = await Promise.all([
     client.fetch<SitemapPost[]>(SITEMAP_POSTS_QUERY, {}, { cache: 'no-store' as const }),
     client.fetch<SitemapAuthor[]>(SITEMAP_AUTHORS_QUERY, {}, { cache: 'no-store' as const }),
     client.fetch<SitemapCategory[]>(SITEMAP_CATEGORIES_QUERY, {}, { cache: 'no-store' as const }),
+    client.fetch<string | null>(SITEMAP_LATEST_RELEASE_QUERY, {}, { cache: 'no-store' as const }),
   ]);
+
+  // Release notes sa tylko po polsku - /en/whats-new ma noindex, wiec w sitemapie
+  // jest wylacznie wersja PL
+  const releasesEntry = {
+    url: absoluteUrl('/co-nowego', 'pl'),
+    ...(latestReleaseAt && { lastModified: new Date(latestReleaseAt) }),
+    priority: 0.5,
+    changeFrequency: 'weekly' as const,
+  };
 
   const blogEntries = posts.map((post) => ({
     url: absoluteUrl(
@@ -105,5 +120,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'weekly' as const,
   }));
 
-  return [...staticEntries, ...blogEntries, ...authorEntries, ...categoryEntries];
+  return [...staticEntries, releasesEntry, ...blogEntries, ...authorEntries, ...categoryEntries];
 }

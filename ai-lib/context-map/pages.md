@@ -171,10 +171,28 @@ Kolory z systemu landingu, nie z aplikacji (appka używa tam niebieskiego, landi
 | Kontakt | `/[locale]/kontakt` | Done |
 | Polityka prywatności | `/[locale]/polityka-prywatnosci` | Done |
 | Regulamin | `/[locale]/regulamin` | Done (placeholder content) |
+| Co nowego (release notes) | `/[locale]/co-nowego` (EN: `/en/whats-new`) | Done |
 | Przejście do aplikacji | `/[locale]/start` | Done |
 | 404 | `app/not-found.tsx` | Done |
 | Strona features | `/features` | TBD |
 | Cennik | `/pricing` | TBD |
+
+---
+
+## Co nowego (`/co-nowego`)
+
+Lista release notes aplikacji z dokumentów Sanity `release` (`RELEASES_QUERY`, najnowsze wg `publishedAt`).
+Dokumenty wypycha workflow `sanity-release-notes.yml` z repo aplikacji (publiczna sekcja GitHub Release
+między `<!-- public -->` a `<!-- /public -->`) — landing tylko czyta.
+
+| Element | Opis |
+|---------|------|
+| Render | `ReleaseNotesMarkdown` — własny parser Markdowna do elementów Reacta (nagłówki, listy, akapity, cytaty, kod, inline bold/italic/link). Bez HTML z treści, linki tylko http(s)/mailto/względne |
+| Kotwice | Każdy release ma `id="v<wersja>"` (np. `/pl/co-nowego#v0.4.2`) — brak osobnych podstron |
+| ISR | `revalidate: 3600`, tag `releases` (webhook `/api/revalidate` z `_type: release`) |
+| EN | `/en/whats-new` pokazuje polską treść z angielskim UI + informacją o języku, `noindex`, bez hreflang; w sitemapie tylko PL |
+| Link do GitHuba | Nie renderowany — repo aplikacji jest prywatne |
+| Pusty stan | Ciemna sekcja z napisem „v1.0” w tle i komunikatem `ReleasesPage.empty` |
 
 ---
 

@@ -41,3 +41,10 @@ export const fetchOptions =
   process.env.NODE_ENV === 'production'
     ? { next: { revalidate: 3600, tags: ['blog'] } }
     : { cache: 'no-store' as const };
+
+// Release notes ("Co nowego") maja wlasny tag - webhook dla dokumentu `release`
+// odswieza tylko te strone, a nie caly blog.
+export const releasesFetchOptions =
+  process.env.NODE_ENV === 'production'
+    ? { next: { revalidate: 3600, tags: ['releases'] } }
+    : { cache: 'no-store' as const };

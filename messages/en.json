@@ -35,7 +35,8 @@
     "contact": "Contact",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
-    "calculator": "Calculator"
+    "calculator": "Calculator",
+    "whatsNew": "What's new"
   },
   "Footer": {
     "email": "kontakt@ourmoney.pl",
@@ -578,6 +579,19 @@
     "title": "Terms of Service",
     "lastUpdated": "Last updated: March 15, 2026",
     "disclaimer": "These terms apply only to the <b>ourmoney.pl</b> website (landing page). Separate terms apply to the application at app.ourmoney.pl."
+  },
+  "ReleasesPage": {
+    "meta": {
+      "title": "What's new in the app | OurMoney",
+      "description": "New features and fixes in the OurMoney app: what changed in each version of the shared budget for couples, newest first."
+    },
+    "badge": "What's new",
+    "title": "What's new in OurMoney",
+    "description": "Every app release: new features, improvements and fixes. Newest first.",
+    "empty": "The first release notes will appear here with the next version of the app.",
+    "versionLabel": "Version {version}",
+    "permalinkLabel": "Link to version {version}",
+    "languageNotice": "Release notes are currently published in Polish only."
   },
   "CookieConsent": {
     "message": "We use cookies to analyze site traffic and improve your experience.",

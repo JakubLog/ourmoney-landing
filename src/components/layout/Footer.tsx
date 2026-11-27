@@ -13,6 +13,7 @@ export async function Footer() {
     { href: '/kalkulator', label: t('calculator') },
     { href: '/o-nas', label: t('about') },
     { href: '/blog', label: t('blog') },
+    { href: '/co-nowego', label: t('whatsNew') },
     { href: '/kontakt', label: t('contact') },
     { href: '/regulamin', label: t('terms') },
     { href: '/polityka-prywatnosci', label: t('privacy') },

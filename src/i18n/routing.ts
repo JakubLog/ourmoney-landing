@@ -23,6 +23,7 @@ export const routing = defineRouting({
     '/autor/[slug]': { pl: '/autor/[slug]', en: '/author/[slug]' },
     '/polityka-prywatnosci': { pl: '/polityka-prywatnosci', en: '/privacy-policy' },
     '/regulamin': { pl: '/regulamin', en: '/terms' },
+    '/co-nowego': { pl: '/co-nowego', en: '/whats-new' },
   },
 });
 

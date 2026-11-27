@@ -7,6 +7,7 @@ const DOCUMENT_TYPE_TO_TAGS: Record<string, string[]> = {
   testimonial: ['landing'],
   author: ['blog'],
   category: ['blog'],
+  release: ['releases'],
 };
 
 export async function POST(request: NextRequest) {

@@ -76,6 +76,25 @@
 
 ---
 
+### 6. `release` — Release notes aplikacji („Co nowego”)
+
+**Status**: Done. Dokumenty tworzy wyłącznie workflow repo aplikacji
+(`scripts/release-notes-to-sanity.mjs`, `createOrReplace`, `_id` = `release.<tag>`) — każda edycja
+release'u na GitHubie nadpisuje dokument, więc zmiany w Studio są tymczasowe. Brak obiektu `seo` i pola
+`language` świadomy (createOrReplace by je kasował; treść tylko PL).
+
+| Pole | Typ | Wymagane | Opis |
+|------|-----|----------|------|
+| `version` | string | ✓ | `0.4.2` (read-only) |
+| `tag` | string | - | `v0.4.2` (read-only) |
+| `title` | string | ✓ | Nazwa release'u z GitHuba (fallback: tag) |
+| `slug` | slug | ✓ | `slug.current` = wersja (read-only) |
+| `publishedAt` | datetime | ✓ | Data publikacji release'u (read-only) |
+| `body` | text | ✓ | Surowy Markdown — publiczna sekcja release notes |
+| `githubUrl` | url | - | URL release'u (read-only, nie renderowany — repo prywatne) |
+
+---
+
 ## Obiekt SEO (wspólny dla document types)
 
 ```typescript
@@ -155,6 +174,10 @@ defineField({
   && count(*[_type == "blogPost" && defined(slug.current) && references(^._id)]) > 0] {
   title, "slug": slug.current,
 }
+
+// RELEASES_QUERY — release notes, bez filtra języka (treść tylko PL)
+*[_type == "release" && defined(version) && defined(publishedAt)]
+| order(publishedAt desc) { _id, version, title, publishedAt, body }
 ```
 
 ### Uwagi implementacyjne
@@ -200,6 +223,7 @@ sanity/
 | 2026-03-15 | author rozszerzony: avatar (nie image), role | - |
 | 2026-03-15 | ISR + on-demand revalidation (`/api/revalidate` webhook, `SANITY_REVALIDATE_SECRET`) | - |
 | 2026-08-02 | `testimonial.context` — opcjonalny konkret uwiarygadniający opinię (max 60 zn., np. „Prowadzą wspólny budżet od 7 miesięcy"); renderowany pod imieniem w karuzeli | Nie (pole opcjonalne, wymaga uzupełnienia treści w Studio) |
+| 2026-11-27 | Nowy typ `release` (release notes z GitHub Releases aplikacji) + strona `/co-nowego` | Nie (dokumenty tworzy workflow repo aplikacji) |
 
 ---
 

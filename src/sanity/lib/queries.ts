@@ -182,3 +182,17 @@ export const POST_TRANSLATION_QUERY = groq`
     },
   }
 `;
+
+// Release notes aplikacji. Tresc jest tylko po polsku (dokumenty bez `language`),
+// wiec zapytanie nie filtruje po locale. `githubUrl` pominiety swiadomie -
+// repo aplikacji jest prywatne, link prowadzilby do 404.
+export const RELEASES_QUERY = groq`
+  *[_type == "release" && defined(version) && defined(publishedAt)]
+  | order(publishedAt desc) {
+    _id,
+    version,
+    title,
+    publishedAt,
+    body,
+  }
+`;

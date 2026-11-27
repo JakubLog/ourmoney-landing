@@ -35,7 +35,8 @@
     "contact": "Kontakt",
     "privacy": "Polityka Prywatności",
     "terms": "Regulamin",
-    "calculator": "Kalkulator"
+    "calculator": "Kalkulator",
+    "whatsNew": "Co nowego"
   },
   "Footer": {
     "email": "kontakt@ourmoney.pl",
@@ -578,6 +579,19 @@
     "title": "Regulamin",
     "lastUpdated": "Ostatnia aktualizacja: 15 marca 2026",
     "disclaimer": "Niniejszy regulamin dotyczy wyłącznie strony internetowej <b>ourmoney.pl</b> (landing page). Odrębny regulamin obowiązuje dla aplikacji dostępnej pod adresem app.ourmoney.pl."
+  },
+  "ReleasesPage": {
+    "meta": {
+      "title": "Co nowego w aplikacji | OurMoney",
+      "description": "Nowości i poprawki w aplikacji OurMoney: co zmieniło się w kolejnych wersjach wspólnego budżetu dla par - od najnowszej."
+    },
+    "badge": "Co nowego",
+    "title": "Co nowego w OurMoney",
+    "description": "Kolejne wersje aplikacji: nowe funkcje, usprawnienia i poprawki. Najnowsze na górze.",
+    "empty": "Pierwsze notki o zmianach pojawią się tutaj razem z kolejną wersją aplikacji.",
+    "versionLabel": "Wersja {version}",
+    "permalinkLabel": "Link do wersji {version}",
+    "languageNotice": "Notki o zmianach publikujemy na razie tylko po polsku."
   },
   "CookieConsent": {
     "message": "Używamy plików cookies do analizy ruchu na stronie i poprawy jej działania.",
