@@ -55,7 +55,7 @@ export async function PainPointsSection({ locale }: Props) {
                   a od tej samej klasy zalezy draw-in ilustracji. */}
               <PainPointCard
                 delay={i * 120}
-                className="h-full rounded-panel border border-dark/8 bg-surface-2 p-6 md:p-8 md:grid md:grid-cols-2 md:grid-rows-[auto_auto_1fr] md:gap-x-10 lg:row-span-4 lg:grid-cols-1 lg:grid-rows-subgrid"
+                className="snowcap h-full rounded-panel border border-dark/8 bg-surface-2 p-6 md:p-8 md:grid md:grid-cols-2 md:grid-rows-[auto_auto_1fr] md:gap-x-10 lg:row-span-4 lg:grid-cols-1 lg:grid-rows-subgrid"
               >
                 {/* Ilustracja nad naglowkiem, wyrownana do lewej krawedzi tresci:
                     w wierszu z h3 zabierala 56-72 px miary, a w prawym rogu zostawiala

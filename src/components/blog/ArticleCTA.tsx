@@ -28,7 +28,7 @@ export function ArticleCTA({
       : withAppLocale(buttonUrl, locale)
     : undefined;
   return (
-    <aside className="my-12 p-8 rounded-2xl bg-dark text-center not-prose" aria-label={heading}>
+    <aside className="snowcap my-12 p-8 rounded-2xl bg-dark text-center not-prose" aria-label={heading}>
       <h3 className="font-display text-2xl md:text-3xl text-white mb-3 leading-tight">
         {heading}
       </h3>

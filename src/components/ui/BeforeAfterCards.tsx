@@ -52,7 +52,7 @@ export function BeforeAfterCards({ before, after, beforeLabel, afterLabel }: Pro
   return (
     <div ref={ref} className="grid md:grid-cols-2 gap-6">
       <ScrollReveal>
-        <div className="rounded-2xl bg-white border border-dark/10 p-8 md:p-10 h-full">
+        <div className="snowcap rounded-2xl bg-white border border-dark/10 p-8 md:p-10 h-full">
           <h3 className="text-dark/60 text-sm font-semibold uppercase tracking-wider mb-4 flex items-center gap-2">
             <Brain className="w-4 h-4 shrink-0" aria-hidden="true" />
             {beforeLabel}
@@ -91,7 +91,7 @@ export function BeforeAfterCards({ before, after, beforeLabel, afterLabel }: Pro
       </ScrollReveal>
 
       <ScrollReveal delay={100}>
-        <div className="rounded-2xl bg-dark p-8 md:p-10 h-full">
+        <div className="snowcap rounded-2xl bg-dark p-8 md:p-10 h-full">
           {/* Logo zamiast tekstu; afterLabel zostaje jako nazwa dostepna naglowka */}
           <h3 className="mb-4 flex items-center">
             <span className="sr-only">{afterLabel}</span>

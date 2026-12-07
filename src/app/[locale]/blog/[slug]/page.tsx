@@ -581,7 +581,7 @@ export default async function BlogPostPage({ params }: Props) {
                   locale={locale}
                 />
               ) : (
-                <aside className="p-8 rounded-2xl bg-dark text-center">
+                <aside className="snowcap p-8 rounded-2xl bg-dark text-center">
                   <p className="font-display text-2xl md:text-3xl text-white mb-3 leading-tight">
                     {t('inArticleCta.headline')}
                   </p>

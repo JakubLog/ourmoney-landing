@@ -81,7 +81,7 @@ export function CalculatorMockup({
   ];
 
   return (
-    <div role="img" aria-label={label} className="glass h-full rounded-hero p-6 text-left md:p-8">
+    <div role="img" aria-label={label} className="snowcap glass h-full rounded-hero p-6 text-left md:p-8">
       <div aria-hidden="true" className="flex h-full flex-col justify-between">
         <div>
           {/* Atrapa przelacznika trybu - ten sam wyglad co SplitModeToggle */}

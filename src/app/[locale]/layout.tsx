@@ -14,6 +14,8 @@ import { LazyPageTransition } from '@/components/layout/LazyPageTransition';
 import { InteractionTracker } from '@/components/layout/InteractionTracker';
 import { WebVitalsReporter } from '@/components/layout/WebVitalsReporter';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { ChristmasSnow } from '@/components/ui/ChristmasSnow';
+import { isChristmasThemeEnabled } from '@/lib/christmasTheme';
 
 const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
@@ -68,9 +70,10 @@ export default async function RootLayout({ children, params }: Props) {
 
   setRequestLocale(locale);
 
-  const [messages, t] = await Promise.all([
+  const [messages, t, festive] = await Promise.all([
     getMessages(),
     getTranslations({ locale, namespace: 'CookieConsent' }),
+    isChristmasThemeEnabled(),
   ]);
 
   return (
@@ -78,6 +81,9 @@ export default async function RootLayout({ children, params }: Props) {
       lang={locale}
       className={instrumentSerif.variable}
       data-scroll-behavior="smooth"
+      // Motyw swiateczny: czapki na logo, snieg na przyciskach i kaflach,
+      // lampki w CTABanner - wszystko w globals.css pod html[data-festive]
+      data-festive={festive ? '' : undefined}
     >
       <head>
         <link
@@ -176,6 +182,7 @@ export default async function RootLayout({ children, params }: Props) {
           <SmoothScroll>
             {children}
           </SmoothScroll>
+          {festive && <ChristmasSnow />}
           <CookieConsentBanner
             message={t('message')}
             acceptLabel={t('accept')}

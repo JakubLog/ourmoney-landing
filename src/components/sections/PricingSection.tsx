@@ -57,7 +57,7 @@ export async function PricingSection({ locale }: Props) {
         <div className="grid gap-6 md:grid-cols-2">
           {/* Plan darmowy */}
           <ScrollReveal className="h-full">
-            <div className="flex h-full flex-col rounded-hero border border-dark/8 bg-white p-8 md:p-10">
+            <div className="snowcap flex h-full flex-col rounded-hero border border-dark/8 bg-white p-8 md:p-10">
               <h3 className="text-sm font-semibold uppercase tracking-widest text-dark/60">
                 {t('plans.free.name')}
               </h3>
@@ -121,7 +121,7 @@ export async function PricingSection({ locale }: Props) {
                     'radial-gradient(ellipse at center, rgba(187,255,0,0.18), transparent 65%)',
                 }}
               />
-              <div className="relative flex h-full flex-col rounded-hero bg-dark p-8 ring-1 ring-accent/25 md:p-10">
+              <div className="snowcap relative flex h-full flex-col rounded-hero bg-dark p-8 ring-1 ring-accent/25 md:p-10">
                 <div className="flex items-center justify-between gap-4">
                   <h3 className="text-sm font-semibold uppercase tracking-widest text-white/50">
                     {t('plans.premium.name')}

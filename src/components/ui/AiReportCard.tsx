@@ -45,7 +45,7 @@ export function AiReportCard({
     <ScrollReveal
       animation="fade-in"
       duration={300}
-      className="rounded-hero bg-white p-6 text-dark md:p-8"
+      className="snowcap rounded-hero bg-white p-6 text-dark md:p-8"
     >
       {/* Naglowek raportu */}
       {/* Na waskim ekranie plakietka schodzi pod tytul, zeby go nie sciskac */}

@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { Instagram, Mail } from 'lucide-react';
 import { CopyEmail } from '@/components/ui/CopyEmail';
 import { AppStoreBadge } from '@/components/ui/AppStoreBadge';
+import { SantaHat } from '@/components/ui/Logo';
 
 export async function Footer() {
   const t = await getTranslations('Navigation');
@@ -24,7 +25,7 @@ export async function Footer() {
       <div className="max-w-6xl mx-auto">
         {/* Top: logo + contact */}
         <div className="flex items-center justify-between pb-8 border-b border-white/10">
-          <Link href="/" aria-label="OurMoney">
+          <Link href="/" aria-label="OurMoney" className="relative">
             <Image
               src="/ourmoney-logo-hero.svg"
               alt="OurMoney"
@@ -34,6 +35,16 @@ export async function Footer() {
               className="h-[17px] w-auto opacity-80 hover:opacity-100 transition-opacity"
               unoptimized
             />
+            {/* Czapka na <img> logo: nakladka w tym samym viewBox i wysokosci
+                co plik SVG, wiec wspolrzedne SantaHat pasuja 1:1 */}
+            <svg
+              viewBox="0 0 133.641 23.261"
+              overflow="visible"
+              aria-hidden="true"
+              className="pointer-events-none absolute left-0 top-0 h-[17px] w-auto"
+            >
+              <SantaHat />
+            </svg>
           </Link>
 
           {/* Pole klikniecia min. 44px (h-11) - wczesniej sama ikona 15-18px */}

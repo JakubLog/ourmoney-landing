@@ -30,7 +30,7 @@ export async function TrustSection({ locale }: Props) {
             const Icon = ICONS[i];
             return (
               <ScrollReveal key={i} delay={i * 80}>
-                <div className="flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 text-left sm:block sm:p-6 sm:text-center md:p-8">
+                <div className="snowcap flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 text-left sm:block sm:p-6 sm:text-center md:p-8">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10 sm:mx-auto sm:mb-4 sm:h-12 sm:w-12">
                     <Icon className="h-5 w-5 text-accent" aria-hidden="true" />
                   </div>

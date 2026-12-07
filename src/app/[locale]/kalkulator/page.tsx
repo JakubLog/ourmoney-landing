@@ -152,7 +152,7 @@ export default async function CalculatorPage({ params }: Props) {
               <p className="mb-8 text-base leading-relaxed text-dark/60">{t('modelsIntro')}</p>
               <ul className="m-0 grid list-none gap-4 p-0">
                 {models.map((model) => (
-                  <li key={model.name} className="rounded-card border border-dark/10 p-6">
+                  <li key={model.name} className="snowcap rounded-card border border-dark/10 p-6">
                     <h3 className="mb-2 text-lg font-medium text-dark">{model.name}</h3>
                     <p className="text-sm leading-relaxed text-dark/60">{model.description}</p>
                     <p className="mt-3 text-sm leading-relaxed text-dark/60">{model.forWho}</p>

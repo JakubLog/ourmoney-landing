@@ -41,7 +41,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
 
   return (
     <div
-      className="bg-white rounded-2xl p-8 flex flex-col gap-4 select-none"
+      className="snowcap bg-white rounded-2xl p-8 flex flex-col gap-4 select-none"
       style={{ width: CARD_WIDTH, flexShrink: 0 }}
     >
       <div className="flex items-center justify-between gap-3">

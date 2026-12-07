@@ -124,7 +124,7 @@ export function SplitCalculator({ locale, ctaHref, placement }: Props) {
         });
 
   return (
-    <div className="glass rounded-hero p-6 md:p-8">
+    <div className="snowcap glass rounded-hero p-6 md:p-8">
       <div className="grid gap-8 md:grid-cols-2">
         {/* Wejscie */}
         <div className="flex flex-col gap-4">

@@ -14,7 +14,7 @@ type Props = {
  */
 export function CalculatorPromo({ title, text, cta }: Props) {
   return (
-    <aside className="my-12 rounded-2xl border border-dark/10 bg-surface p-6 md:p-8 not-prose">
+    <aside className="snowcap my-12 rounded-2xl border border-dark/10 bg-surface p-6 md:p-8 not-prose">
       <div className="flex items-start gap-5">
         <div className="hidden sm:flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent-deep/12">
           <Calculator className="h-5 w-5 text-accent-deep" aria-hidden="true" />

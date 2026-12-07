@@ -5,6 +5,7 @@ import { startHref } from '@/lib/appLinks';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SectionLead } from '@/components/ui/SectionLead';
 import { SectionEyebrow } from '@/components/ui/SectionEyebrow';
+import { ChristmasLights } from '@/components/ui/ChristmasLights';
 
 type Props = { locale: string };
 
@@ -26,7 +27,7 @@ export async function CTABanner({ locale }: Props) {
                 'radial-gradient(ellipse at center, rgba(187,255,0,0.14), transparent 65%)',
             }}
           />
-          <div className="relative glass rounded-hero px-8 py-14 md:px-14 md:py-16 text-center">
+          <div className="snowcap relative glass rounded-hero px-8 py-14 md:px-14 md:py-16 text-center">
             <SectionEyebrow icon={Rocket} className="text-white/50">{t('eyebrow')}</SectionEyebrow>
             <h2 className="font-display text-3xl md:text-4xl text-white leading-snug mb-6">
               {t('text')}
@@ -43,6 +44,11 @@ export async function CTABanner({ locale }: Props) {
               {t('button')}
             </InvertDotButton>
           </div>
+          {/* Lampki motywu swiatecznego (widoczne tylko pod html[data-festive]).
+              Po karcie w DOM, zeby lezaly nad szklem i czapa sniegu. inset-x-8 =
+              promien karty (32px): kabel zaczyna sie tam, gdzie konczy sie
+              zaokraglenie rogu; top-1 chowa kabel w zaspie na krawedzi */}
+          <ChristmasLights className="festive-only absolute inset-x-8 top-1" />
         </div>
       </ScrollReveal>
     </section>

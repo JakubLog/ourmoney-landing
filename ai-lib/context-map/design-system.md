@@ -68,6 +68,8 @@ Wszystkie w `@theme` w `globals.css`. **Nigdy nie wpisuj hexa w komponencie** �
 | `cream` | `#f5f0e8` | Cieplejsze tło sekcji (`/o-nas`) |
 | `sand` | `#e6e1d9` | Tło sekcji Testimonials |
 | `screen` | `#f8f8f7` | Tło screenów produktu — **musi zgadzać się z PNG** w `public/app-screens/` |
+| `festive-red` | `#e8303a` | Motyw świąteczny: czapka na logo, lampki. Tylko dekoracje, nigdy tekst |
+| `festive-gold` | `#ffc94d` | Motyw świąteczny: lampki |
 
 Przezroczystości: `text-white/60`, `border-dark/10` itd. — zamiast kolejnych odcieni w palecie.
 

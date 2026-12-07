@@ -3,6 +3,23 @@ type Props = {
   className?: string;
 };
 
+// Czapka Mikolaja w ukladzie wspolrzednych logo (viewBox 0 0 133.641 23.261) -
+// lezy na ikonie. Zawsze w DOM, widoczna tylko pod html[data-festive]
+// (.festive-only w globals.css). Wystaje ponad viewBox, wiec rodzic potrzebuje
+// overflow="visible"; nie zmienia wymiarow logo ani wysokosci paska nawigacji.
+export function SantaHat() {
+  return (
+    <g aria-hidden="true" className="festive-only" transform="rotate(-16 10 0)">
+      <path
+        d="M 2.5 -0.5 C 3.5 -7.5 9 -12 15.2 -11 C 17.6 -10.6 19.1 -8.9 19 -7.1 C 16.4 -8.6 14.1 -6.2 15.3 -0.5 Z"
+        className="fill-festive-red"
+      />
+      <rect x="0.8" y="-2.4" width="17" height="4.2" rx="2.1" className="fill-white" />
+      <circle cx="19" cy="-7.1" r="2.2" className="fill-white" />
+    </g>
+  );
+}
+
 export function Logo({ textColor = '#ffffff', className }: Props) {
   return (
     <svg
@@ -24,6 +41,7 @@ export function Logo({ textColor = '#ffffff', className }: Props) {
           fill={textColor}
           style={{ transition: 'fill 0.3s ease' }}
         />
+        <SantaHat />
       </g>
     </svg>
   );

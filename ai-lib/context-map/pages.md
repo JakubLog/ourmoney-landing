@@ -221,6 +221,8 @@ Dynamiczna (`force-dynamic`), `noindex`, poza sitemapą i poza layoutem Header/F
 | `Footer` | Linki, social media, copyright, linki prawne |
 | `Navigation` | Responsywna (hamburger mobile, full desktop) |
 
+**Motyw świąteczny (cały serwis)**: flaga PostHog `landing-christmas-theme` (projekt OurMoney, https://eu.posthog.com/project/124095/feature-flags/401506), przełącznik Enabled. `isChristmasThemeEnabled()` w `src/lib/christmasTheme.ts` pyta `/flags?v=2` na serwerze (stały `distinct_id`, Data Cache 300 s, timeout 2 s, każdy błąd = wersja zwykła). Wywołuje go `[locale]/layout.tsx`: przy włączonej fladze ustawia `html[data-festive]` i renderuje `ChristmasSnow` (padający śnieg `position: fixed` nad stroną, pod nawigacją). Reszta to CSS w `globals.css` pod `html[data-festive]`: czapa śniegu na przyciskach `.sheen` i kaflach `.snowcap`, czapka Mikołaja `SantaHat` (w `Logo` oraz nakładka na `<img>` logo w `Footer`), lampki `ChristmasLights` w `CTABanner` (`.festive-only`, zawsze w DOM, ukryte bez motywu). Fetch w layoucie skraca ISR wszystkich statycznych tras do 5 min. Env: `POSTHOG_PROJECT_TOKEN` (token projektu `phc_…`, bez niego motyw zawsze wyłączony), opcjonalnie `POSTHOG_HOST` (domyślnie `https://eu.i.posthog.com`), `CHRISTMAS_THEME_FORCE=on|off` wymusza wersję lokalnie lub na Preview. Flaga ma `evaluation_runtime: all`: przy `server` PostHog nie rozpoznaje gołego fetch z Node jako serwera i pomija flagę.
+
 ---
 
 ## Generowane strony (automatyczne)
