@@ -3,7 +3,9 @@ import { defineType, defineField } from 'sanity';
 /**
  * Release notes aplikacji ("Co nowego"). Dokumenty tworzy workflow
  * sanity-release-notes.yml w repo aplikacji (scripts/release-notes-to-sanity.mjs):
- * `createOrReplace` z `_id` = `release.<tag>` przy kazdym `release: published/edited`.
+ * `createOrReplace` z `_id` = `release-<tag>` (kropki → myslniki, np. `release-v0-5-2`) przy kazdym
+ * `release: published/edited`. Kropka w `_id` robi z dokumentu prywatna sciezke - niewidoczna dla
+ * anonimowego klienta landingu.
  *
  * Zrodlem prawdy jest GitHub Release - kazda edycja notes na GitHubie nadpisuje
  * caly dokument, wiec reczne zmiany w Studio sa tymczasowe. Pola wyliczane

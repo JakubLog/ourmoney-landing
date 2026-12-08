@@ -79,7 +79,9 @@
 ### 6. `release` — Release notes aplikacji („Co nowego”)
 
 **Status**: Done. Dokumenty tworzy wyłącznie workflow repo aplikacji
-(`scripts/release-notes-to-sanity.mjs`, `createOrReplace`, `_id` = `release.<tag>`) — każda edycja
+(`scripts/release-notes-to-sanity.mjs`, `createOrReplace`, `_id` = `release-<tag>` z kropkami zamienionymi na myślniki,
+np. `release-v0-5-2`; do 2026-12-08 było `release.<tag>` — kropka robiła z dokumentu prywatną ścieżkę, niewidoczną
+dla anonimowego klienta landingu i listy Studio) — każda edycja
 release'u na GitHubie nadpisuje dokument, więc zmiany w Studio są tymczasowe. Brak obiektu `seo` i pola
 `language` świadomy (createOrReplace by je kasował; treść tylko PL).
 
